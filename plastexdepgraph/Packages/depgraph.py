@@ -289,7 +289,7 @@ def ProcessOptions(options, document):
 
         graph = DepGraph()
         graph.document = document
-        graph.nodes = set(nodes)
+        graph.nodes = set(map(id, nodes))
         for node in nodes:
             used = node.userdata.get('uses', [])
             for thm in used:
