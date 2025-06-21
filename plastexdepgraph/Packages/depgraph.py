@@ -287,9 +287,31 @@ def ProcessOptions(options, document):
         incls = document.userdata.get('graph_includes', dict())
         nodes.extend(incls.get(section, []))
 
+        class _HashableNode:
+            """
+            Wrap a plasTeX node so it remains fully accessible
+            (id, label, etc.) but can live inside a Python set/dict
+            under plasTeX ≥ 3.1 (nodes are list-derived → unhashable).
+            """
+            __slots__ = ("_n",)
+
+            def __init__(self, n):
+                self._n = n
+
+            def __hash__(self):
+                return id(self._n)
+
+            def __eq__(self, other):
+                return isinstance(other, _HashableNode) and self._n is other._n
+
+            def __getattr__(self, attr):
+                # delegate every attribute to the underlying node
+                return getattr(self._n, attr)
+
+        # Use the proxy so later code can still access .id, .label, …
         graph = DepGraph()
+        graph.nodes = {_HashableNode(n) for n in nodes}
         graph.document = document
-        graph.nodes = set(map(id, nodes))
         for node in nodes:
             used = node.userdata.get('uses', [])
             for thm in used:
