@@ -28,7 +28,7 @@
   </script>
 {% if config['mathjax-macros']['macros'] %}
 <script>
-  MathJax = { 
+  MathJax = {
     tex: {
       macros: { {% for key, val in config['mathjax-macros']['macros'].items() %}
         {{ key }}: {{ val }},
@@ -56,7 +56,7 @@
        <div class="bar"></div>
        <div class="bar"></div>
        <div class="bar"></div>
-    </div></span> 
+    </div></span>
     <dl class="legend">
       {% for k, v in legend %}
       <dt>{{ k }}</dt><dd>{{ v }}</dd>
@@ -111,15 +111,11 @@ graphContainer.graphviz({useWorker: true})
     .renderDot(`{{ dot.replace('\n','') }}`)
     .on("end", interactive);
 
-latexLabelEscaper = function(label) {
-  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
-}
-
 clickNode = function() {
   $("#statements div").hide()
   var node_id = $('text', this).text();
   $('.thm').hide();
-  $('#'+latexLabelEscaper(node_id)).show().children().show();
+  $('#'+CSS.escape(node_id)).show().children().show();
 }
 function interactive() {
     $("span#legend_title").on("click", function () {
@@ -132,7 +128,7 @@ function interactive() {
            var title = d3.select(this).selectAll('title').text().trim();
            $('#statements > div').hide()
            $('.thm').hide();
-           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#'+CSS.escape(title)+'_modal').show().children().show().children().show();
            $('#statements').show()
         });
 
