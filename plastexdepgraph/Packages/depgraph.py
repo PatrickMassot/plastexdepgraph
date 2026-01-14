@@ -117,7 +117,7 @@ class DepGraph():
         graph = AGraph(directed=True, bgcolor='transparent')
         graph.node_attr['penwidth'] = 1.8
         graph.edge_attr.update(arrowhead='vee')
-        for node in self.nodes:
+        for node in sorted(self.nodes, key=lambda x: x.id):
             color = self.document.userdata['dep_graph'].get('colorizer', lambda x: '')(node)
             fillcolor = self.document.userdata['dep_graph'].get('fillcolorizer', lambda x: '')(node)
 
